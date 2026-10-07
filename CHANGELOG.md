@@ -1,3 +1,11 @@
+## 0.2.3
+
+- Sessions now request TLS 1.2 and TLS 1.3 explicitly (the Windows 11
+  default) instead of inheriting the machine-wide `DefaultSecureProtocols`
+  registry value. A value of TLS 1.2 only made every handshake with a TLS
+  1.3-only server fail. Windows versions whose WinHTTP lacks TLS 1.3 keep the
+  system default.
+
 ## 0.2.2
 
 - Enabled `WINHTTP_OPTION_IPV6_FAST_FALLBACK` (Happy Eyeballs) on the session

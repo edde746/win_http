@@ -82,6 +82,15 @@ const int WINHTTP_PROTOCOL_FLAG_HTTP2 = 0x1;
 // ignore: constant_identifier_names
 const int WINHTTP_OPTION_IPV6_FAST_FALLBACK = 140;
 
+// Secure protocols the session may negotiate (WINHTTP_OPTION_SECURE_PROTOCOLS).
+// ignore: constant_identifier_names
+const int WINHTTP_OPTION_SECURE_PROTOCOLS = 84;
+// ignore: constant_identifier_names
+const int WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 = 0x00000800;
+// TLS 1.3 (Windows 11 / Server 2022+); older WinHTTP rejects the flag.
+// ignore: constant_identifier_names
+const int WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3 = 0x00002000;
+
 // Max connections per server (default is 6 for HTTP/1.1).
 // ignore: constant_identifier_names
 const int WINHTTP_OPTION_MAX_CONNS_PER_SERVER = 73;

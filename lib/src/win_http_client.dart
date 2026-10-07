@@ -174,6 +174,17 @@ class WinHttpClient extends BaseClient {
     // many seconds. Silent fallback before Windows 10 2004.
     trySetOption(hSession, WINHTTP_OPTION_IPV6_FAST_FALLBACK, 1);
 
+    // Offer TLS 1.2 and 1.3 explicitly, the Windows 11 default. Left unset,
+    // the session inherits the machine-wide DefaultSecureProtocols registry
+    // value, and a value of TLS 1.2 only fails every handshake with a server
+    // that requires TLS 1.3. WinHTTP without TLS 1.3 support rejects the
+    // flag, which keeps the system default there.
+    trySetOption(
+      hSession,
+      WINHTTP_OPTION_SECURE_PROTOCOLS,
+      WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3,
+    );
+
     // Increase max connections per server if configured.
     if (config.maxConnectionsPerServer != null) {
       trySetOption(hSession, WINHTTP_OPTION_MAX_CONNS_PER_SERVER,
